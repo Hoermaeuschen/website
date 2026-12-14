@@ -25,7 +25,7 @@ A short record of what was built, what broke, and how we fixed it.
 
 ## What we built
 
-- Single-page German-language site: hero, song shop, categories, personalized song CTA, contact, footer
+- Single-page German-language site: hero, song shop, categories, downloads, contact, footer
 - GitHub OAuth backend: `functions/api/auth.js` (login) + `functions/api/auth/callback.js` (token exchange) — no third-party auth service needed
 - Sveltia CMS at `/admin` for managing songs, bundles, streaming links, and categories via `songs.json`
 - Legal pages: Impressum, Datenschutz, AGB — Swiss DSG compliant
