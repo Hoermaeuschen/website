@@ -12,7 +12,6 @@ let books          = [];
 document.addEventListener('DOMContentLoaded', () => {
   loadContent();
   initMobileMenu();
-  initContactForm();
   initNavHighlight();
   initReveal();
   initFaq();
@@ -300,67 +299,6 @@ function closeMenu(drawer, overlay, btn) {
   overlay.classList.remove('opacity-100');
   btn.querySelector('span').textContent = 'menu';
   document.body.style.overflow = '';
-}
-
-// ============================================================
-// CONTACT FORM
-// Fallback: native mailto: if action is not a real endpoint.
-// To enable form submissions: set action to a Formspree URL,
-// e.g. https://formspree.io/f/YOUR_FORM_ID
-// ============================================================
-
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  const action = form.getAttribute('action') || '';
-  // If action is a mailto: or placeholder, skip JS and let browser handle it natively
-  if (!action || action.startsWith('mailto:') || action === '#') return;
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const originalHTML = btn.innerHTML;
-
-    btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-xl">progress_activity</span> Wird gesendet…';
-    btn.disabled = true;
-
-    try {
-      const res = await fetch(action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      });
-
-      if (res.ok) {
-        form.innerHTML = `
-          <div class="flex flex-col items-center text-center py-16 gap-4">
-            <span class="material-symbols-outlined text-primary text-6xl" style="font-variation-settings:'FILL' 1">check_circle</span>
-            <h3 class="text-2xl font-bold font-headline text-on-surface">Vielen Dank für deine Anfrage!</h3>
-            <p class="text-text-muted max-w-sm leading-relaxed">
-              Ich freue mich darauf, deine Geschichte in ein ganz besonderes Lied zu verwandeln.
-              Ich melde mich bald persönlich bei dir.
-            </p>
-          </div>`;
-      } else {
-        throw new Error('Server error');
-      }
-    } catch {
-      btn.innerHTML = originalHTML;
-      btn.disabled = false;
-      showFormError(form);
-    }
-  });
-}
-
-function showFormError(form) {
-  let err = form.querySelector('.form-error');
-  if (!err) {
-    err = document.createElement('p');
-    err.className = 'form-error text-sm text-accent-dark text-center mt-4';
-    form.appendChild(err);
-  }
-  err.textContent = 'Fehler beim Senden. Bitte schreibe direkt an info@hoermaeuschen.ch';
 }
 
 // ============================================================

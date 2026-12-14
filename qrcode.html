@@ -47,9 +47,7 @@
 
     /* QR canvas/img sizing */
     #qr-home canvas, #qr-home img,
-    #qr-shop canvas, #qr-shop img,
-    #qr-personal canvas, #qr-personal img,
-    #qr-contact canvas, #qr-contact img {
+    #qr-shop canvas, #qr-shop img {
       display: block;
       margin: 0 auto;
     }
@@ -131,38 +129,6 @@
       </button>
     </div>
 
-    <!-- Persönliches Lied -->
-    <div class="qr-card bg-surface rounded-xl p-6 shadow-md border border-surface-container-high flex flex-col items-center text-center gap-4">
-      <div id="qr-personal" class="p-3 bg-white rounded-xl border border-surface-container"></div>
-      <div>
-        <p class="font-headline font-bold text-on-surface text-base">Persönliches Lied</p>
-        <p class="text-xs text-text-muted mt-0.5 font-medium">www.hoermaeuschen.ch/#personalized</p>
-        <p class="text-xs text-text-muted mt-2 leading-relaxed">Für Hochzeiten, Taufen, Geburtstage — Anfrage direkt</p>
-      </div>
-      <button
-        onclick="downloadQR('qr-personal', 'hoermaeuschen-persoenliches-lied-qr')"
-        class="no-print inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark transition-colors">
-        <span class="material-symbols-outlined text-sm">download</span>
-        PNG herunterladen
-      </button>
-    </div>
-
-    <!-- Kontakt -->
-    <div class="qr-card bg-surface rounded-xl p-6 shadow-md border border-surface-container-high flex flex-col items-center text-center gap-4">
-      <div id="qr-contact" class="p-3 bg-white rounded-xl border border-surface-container"></div>
-      <div>
-        <p class="font-headline font-bold text-on-surface text-base">Kontakt</p>
-        <p class="text-xs text-text-muted mt-0.5 font-medium">www.hoermaeuschen.ch/#contact</p>
-        <p class="text-xs text-text-muted mt-2 leading-relaxed">Direktlink zum Kontaktformular — für Visitenkarten</p>
-      </div>
-      <button
-        onclick="downloadQR('qr-contact', 'hoermaeuschen-kontakt-qr')"
-        class="no-print inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark transition-colors">
-        <span class="material-symbols-outlined text-sm">download</span>
-        PNG herunterladen
-      </button>
-    </div>
-
   </div>
 
   <!-- ── Print tips ─────────────────────────────────────────── -->
@@ -186,8 +152,6 @@
 
   new QRCode(document.getElementById('qr-home'),     Object.assign({}, opts, { text: BASE }));
   new QRCode(document.getElementById('qr-shop'),     Object.assign({}, opts, { text: BASE + '/#shop' }));
-  new QRCode(document.getElementById('qr-personal'), Object.assign({}, opts, { text: BASE + '/#personalized' }));
-  new QRCode(document.getElementById('qr-contact'),  Object.assign({}, opts, { text: BASE + '/#contact' }));
 
   function downloadQR(containerId, filename) {
     // qrcodejs creates both a canvas and an img — use the canvas for download
