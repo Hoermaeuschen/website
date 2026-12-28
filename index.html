@@ -45,7 +45,7 @@
             'surface-container-low':   '#f7f9fb',
             'surface-container-high':  '#e5ebf1',
             'on-surface':              '#1e2a35',
-            'text-muted':              '#9d908d',
+            'text-muted':              '#526679',
             'warm-taupe':              '#c0afaa',
           },
           fontFamily: {
@@ -85,46 +85,20 @@
       -webkit-backdrop-filter: blur(20px);
     }
 
-    /* --- Hero gradient --- */
-    .hero-bg {
-      background: radial-gradient(ellipse 80% 60% at 60% 0%, rgba(59,168,223,0.08) 0%, transparent 70%),
-                  radial-gradient(ellipse 50% 40% at 20% 80%, rgba(243,165,165,0.10) 0%, transparent 60%),
-                  #f8f9fc;
-    }
-
-    /* --- Decorative dot pattern --- */
-    .dot-pattern {
-      background-image: radial-gradient(circle, rgba(59,168,223,0.12) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
     /* --- Smooth scrollbar --- */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #f0f4f8; }
     ::-webkit-scrollbar-thumb { background: #c0afaa; border-radius: 999px; }
 
-    /* --- Section fade-in on scroll --- */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
     /* --- Mobile drawer --- */
     #mobile-drawer { transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
 
-    /* --- Spotify embed --- */
-    #spotify-embed-container { border-radius: 12px; overflow: hidden; }
-
-    /* --- Section titles --- */
-    h2.font-headline { color: #3ba8df !important; }
-
-    /* --- FAQ --- */
-    .faq-answer { transition: all 0.2s ease; }
-
-    /* --- YouTube embeds --- */
-    .yt-embed iframe { width: 100% !important; height: 100% !important; }
-
-    /* --- Spotify embed --- */
-    .spotify-embed { border-radius: 12px; overflow: hidden; }
+    section h2.font-headline, section h3.font-headline, #home h1 { color: #1b70a2; }
+    #shop-filters button { padding: .55rem 1rem; border-radius: 2rem; color: #126a9c; background: #eaf6fc; font-weight: 700; }
+    #shop-filters button[aria-pressed=true] { background: #126a9c; color: white; }
+    #shop-grid [hidden] { display: none; }
   </style>
+  <link rel="stylesheet" href="assets/startseite.css" />
 </head>
 
 <body class="font-body antialiased">
@@ -177,11 +151,11 @@
 
     <!-- Logo -->
     <a href="#home" class="flex-shrink-0" aria-label="HörMäuschen – Startseite">
-      <img src="assets/Logo_definitiv.png" alt="HörMäuschen Logo" class="h-14 w-auto object-contain" />
+      <img src="assets/Logo_definitiv.png" alt="HörMäuschen Logo" class="h-10 w-auto object-contain" />
     </a>
 
     <!-- Desktop Links -->
-    <div class="hidden md:flex items-center gap-7">
+    <div class="hidden lg:flex items-center gap-7">
       <a href="#home"       data-nav-link class="text-text-muted hover:text-primary font-headline font-semibold text-sm tracking-tight transition-colors">Home</a>
       <a href="#hoerprobe"  data-nav-link class="text-text-muted hover:text-primary font-headline font-semibold text-sm tracking-tight transition-colors">Lieder entdecken</a>
       <a href="#inhalte"    data-nav-link class="text-text-muted hover:text-primary font-headline font-semibold text-sm tracking-tight transition-colors">Inhalte</a>
@@ -193,12 +167,12 @@
     <div class="flex items-center gap-3">
       <!-- CTA -->
       <a href="#shop"
-         class="hidden md:inline-flex items-center bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-bold hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-md shadow-primary/20">
+         class="hidden lg:inline-flex items-center bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-bold hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-md shadow-primary/20">
         Zum Shop
       </a>
       <!-- Hamburger -->
       <button id="menu-btn"
-              class="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"
+              class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"
               aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-drawer">
         <span class="material-symbols-outlined text-2xl">menu</span>
       </button>
@@ -211,36 +185,24 @@
 <!-- HERO                                                         -->
 <!-- ============================================================ -->
 <header id="home" data-nav-section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 hero-bg overflow-hidden">
-  <!-- Dot accent -->
-  <div class="absolute top-0 right-0 w-64 h-64 dot-pattern opacity-40 pointer-events-none"></div>
-
   <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
     <!-- Left: Text (first in DOM = first on mobile) -->
     <div class="space-y-6 relative z-10">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/20 text-on-surface font-bold rounded-full text-sm">
-        <span class="material-symbols-outlined text-accent-dark text-base" style="font-variation-settings:'FILL' 1">favorite</span>
-        Willkommen in der Welt von HörMäuschen
-      </span>
-
+      <p class="welcome">Willkommen in der Welt von HörMäuschen</p>
       <h1 class="text-4xl lg:text-5xl xl:text-6xl font-extrabold font-headline text-on-surface leading-[1.1] tracking-tight">
         Lieder, Geschichten und <span class="text-primary">Malspass</span> für Kinder
       </h1>
 
-      <p class="text-lg text-text-muted leading-relaxed max-w-md">
+      <p class="text-lg text-text-muted leading-relaxed max-w-2xl">
         Liebevolle Kinderlieder, Geschichten, Bücher und kreative Downloads für kleine Ohren, grosse Fantasie und besondere Momente.
       </p>
 
       <!-- Desktop-only buttons -->
-      <div class="pt-2 hidden lg:flex flex-wrap gap-3">
+      <div class="pt-2 flex flex-wrap gap-3">
         <a href="#shop"
            class="inline-flex items-center gap-2 bg-primary text-on-primary px-7 py-4 rounded-full font-bold text-base hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/25">
-          <span class="material-symbols-outlined text-xl">shopping_bag</span>
           Zum Shop
-        </a>
-        <a href="#shop"
-           class="inline-flex items-center gap-2 border-2 border-primary text-primary px-7 py-4 rounded-full font-bold text-base hover:bg-primary/5 hover:scale-105 transition-all duration-300">
-          Downloads entdecken
         </a>
       </div>
     </div>
@@ -252,28 +214,15 @@
            class="w-full max-w-md lg:max-w-lg rounded-2xl shadow-2xl object-cover" />
     </div>
 
-    <!-- Mobile-only buttons (col-span-full, after image in DOM) -->
-    <div class="lg:hidden col-span-full flex flex-col sm:flex-row gap-3 pt-2">
-      <a href="#shop"
-         class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-7 py-4 rounded-full font-bold text-base hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/25">
-        <span class="material-symbols-outlined text-xl">shopping_bag</span>
-        Zum Shop
-      </a>
-      <a href="#shop"
-         class="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary px-7 py-4 rounded-full font-bold text-base hover:bg-primary/5 hover:scale-105 transition-all duration-300">
-        Downloads entdecken
-      </a>
-    </div>
-
   </div>
 </header>
 
 <!-- ============================================================ -->
 <!-- STREAMING PLATFORMS BAR                                      -->
 <!-- ============================================================ -->
-<section id="streaming-bar-section" class="hidden py-8 bg-on-surface">
+<section id="streaming-bar-section" class="hidden py-5 bg-surface">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-    <p class="text-[11px] font-bold text-surface/40 uppercase tracking-widest mb-5">Auch erhältlich auf</p>
+    <p class="text-xs font-bold text-text-muted uppercase tracking-widest mb-3">Auch erhältlich auf</p>
     <div id="streaming-bar" class="flex flex-wrap justify-center gap-3">
       <!-- Populated by JS from songs.json → artist_streaming -->
     </div>
@@ -286,16 +235,16 @@
 <section id="inhalte" data-nav-section class="py-24 bg-surface">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-    <div class="text-center mb-14 reveal">
+    <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
         Lieder, Geschichten und Malspass
       </h2>
-      <p class="text-text-muted max-w-2xl mx-auto leading-relaxed">
+      <p class="text-text-muted max-w-2xl leading-relaxed">
         HörMäuschen verbindet Musik, Fantasie und kreative Ideen für Kinder. Zum Zuhören, Vorlesen, Ausmalen und Entdecken.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
       <!-- Lieder -->
       <div class="bg-surface-container-low rounded-2xl p-8 border border-primary/10 shadow-sm flex flex-col gap-4">
@@ -355,23 +304,16 @@
 <section id="hoerprobe" data-nav-section class="py-24 bg-background">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-    <div class="text-center mb-10 reveal">
+    <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-3">
         Lieder entdecken
       </h2>
-      <p class="text-text-muted max-w-xl mx-auto leading-relaxed">
-        Kinderlieder und gefühlvolle Songs direkt hier anhören.
+      <p class="text-text-muted max-w-2xl leading-relaxed">
+        Hör rein und entdecke Kinderlieder zum Mitsingen, Kuscheln und Träumen.
       </p>
     </div>
 
-    <!-- Spotify embed — populated by JS -->
-    <div id="spotify-embed-container" class="reveal mb-8"></div>
-
-    <!-- YouTube grid — populated by JS -->
-    <div id="youtube-grid" class="flex flex-nowrap overflow-x-auto gap-4 pb-2 reveal">
-      <!-- Populated by JS -->
-    </div>
-
+    <div id="youtube-grid"></div>
   </div>
 </section>
 
@@ -381,17 +323,17 @@
 <section id="buecher" data-nav-section class="hidden py-24 bg-background">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-    <div class="text-center mb-14 reveal">
+    <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
         Bücher &amp; Malbücher
       </h2>
-      <p class="text-text-muted max-w-2xl mx-auto leading-relaxed">
+      <p class="text-text-muted max-w-2xl leading-relaxed">
         Zum Ausmalen, Vorlesen und Entdecken – als Buch und als digitaler Download.
       </p>
     </div>
 
     <!-- Populated by JS from songs.json → books -->
-    <div id="books-list" class="space-y-20"></div>
+    <div id="books-list" class="grid md:grid-cols-2 gap-10 max-w-3xl mx-auto"></div>
 
   </div>
 </section>
@@ -402,29 +344,24 @@
 <section id="shop" data-nav-section class="py-24 bg-surface">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-    <div class="text-center mb-14 reveal">
+    <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
         Shop &amp; Downloads
       </h2>
-      <p class="text-text-muted max-w-2xl mx-auto leading-relaxed">
+      <p class="text-text-muted max-w-2xl leading-relaxed">
         Lieder, Ausmalbilder und mehr – direkt zum Herunterladen und Geniessen.
       </p>
     </div>
 
     <!-- Shop grid — populated by JS from songs.json → shop_products -->
-    <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 reveal">
+    <div id="shop-filters" role="group" aria-label="Kategorien" class="flex flex-wrap gap-3 mb-8"></div>
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
       <!-- Populated by JS -->
     </div>
 
-    <!-- Payhip store CTA -->
-    <div class="text-center mt-12 reveal">
-      <a href="https://payhip.com/HoerMaeuschen" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-base hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/25">
-        <span class="material-symbols-outlined text-xl">store</span>
-        Zum Shop
-      </a>
-    </div>
-
+    <p class="text-center mt-12 text-text-muted">
+      Hier siehst du eine kleine Auswahl. Noch mehr Lieder findest du auf unseren <a class="underline font-bold" href="#streaming-bar-section">Musikplattformen</a>. <a class="underline font-bold" href="#hoerprobe">Hier geht’s zu den Hörproben.</a>
+    </p>
   </div>
 </section>
 
@@ -435,33 +372,19 @@
 <section id="ueber-mich" data-nav-section class="py-24 bg-surface">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
 
-    <div class="text-center mb-12 reveal">
-      <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface">Über HörMäuschen</h2>
-    </div>
-
-    <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center lg:items-stretch reveal">
-
-      <!-- Photo (order-1 on mobile, order-2 on desktop) -->
-      <div class="order-1 lg:order-2 flex-shrink-0 w-full lg:w-80">
+    <div class="portrait">
+      <div>
         <img src="assets/about_me.png"
              alt="Nicole – HörMäuschen"
              class="w-full aspect-square lg:aspect-auto lg:h-full object-cover rounded-2xl shadow-2xl" />
       </div>
 
-      <!-- Text (order-2 on mobile, order-1 on desktop) -->
-      <div class="order-2 lg:order-1 flex-1 space-y-5 text-lg text-text-muted leading-relaxed">
-        <p>
-          Ich bin Nicole, Mama von zwei Kindern, und Musik begleitet mich schon seit vielen Jahren durch den Alltag.
-        </p>
-        <p>
-          Aus dem Wunsch, Kinderlieder zu schaffen, die Gefühle von Kindern ernst nehmen und liebevoll ausdrücken, ist HörMäuschen entstanden.
-        </p>
-        <p>
-          Heute entstehen bei mir Lieder, Geschichten, Bücher und kreative Inhalte für Kinder und Familien. Inspiriert von meinen Kindern, unserem Familienalltag und den kleinen und grossen Momenten des Lebens.
-        </p>
-        <p class="font-semibold text-on-surface">
-          Musik, Fantasie, Geborgenheit und Kreativität. Das ist HörMäuschen.
-        </p>
+      <div class="space-y-5 text-text-muted leading-relaxed">
+        <h2 class="text-3xl lg:text-4xl font-bold font-headline">Über mich</h2>
+        <p>Ich bin Nicole, Mama von zwei Kindern, und Musik begleitet mich schon seit vielen Jahren durch den Alltag.</p>
+        <p>Aus dem Wunsch, Kinderlieder zu schaffen, die die Gefühle von Kindern ernst nehmen und liebevoll ausdrücken, ist HörMäuschen entstanden.</p>
+        <p>Heute entstehen bei mir Lieder, Geschichten, Bücher und kreative Inhalte für Kinder und Familien – inspiriert von meinen Kindern, unserem Familienalltag und den kleinen und grossen Momenten des Lebens.</p>
+        <p class="quote">Musik, Fantasie, Geborgenheit und Kreativität. Das ist HörMäuschen.</p>
       </div>
 
     </div>
@@ -488,7 +411,7 @@
       <!-- Links -->
       <div class="flex-1 grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
         <div>
-          <p class="font-bold text-surface/40 uppercase tracking-widest text-xs mb-4">Navigation</p>
+          <p class="font-bold text-white uppercase tracking-widest text-xs mb-4">Navigation</p>
           <ul class="space-y-2.5">
             <li><a href="#home"       class="hover:text-surface transition-colors">Home</a></li>
             <li><a href="#hoerprobe"  class="hover:text-surface transition-colors">Lieder entdecken</a></li>
@@ -499,7 +422,7 @@
           </ul>
         </div>
         <div>
-          <p class="font-bold text-surface/40 uppercase tracking-widest text-xs mb-4">Rechtliches</p>
+          <p class="font-bold text-white uppercase tracking-widest text-xs mb-4">Rechtliches</p>
           <ul class="space-y-2.5">
             <li><a href="impressum.html"   class="hover:text-surface transition-colors">Impressum</a></li>
             <li><a href="datenschutz.html" class="hover:text-surface transition-colors">Datenschutz</a></li>
@@ -507,7 +430,7 @@
           </ul>
         </div>
         <div>
-          <p class="font-bold text-surface/40 uppercase tracking-widest text-xs mb-4">Musik hören</p>
+          <p class="font-bold text-white uppercase tracking-widest text-xs mb-4">Musik hören</p>
           <ul class="space-y-2.5" id="footer-streaming-links">
             <!-- Populated by JS from songs.json → artist_streaming -->
             <li><a href="https://open.spotify.com/artist/5oCiRDC9LEOM2G7zX3ANrZ" target="_blank" rel="noopener noreferrer" class="hover:text-surface transition-colors">Spotify</a></li>
