@@ -175,7 +175,7 @@ function renderBooks() {
           <img src="${sample.cover}" alt="${sample.title}" />
           <h3>${sample.title}</h3>
           <p>Erste Ausmalbilder rund um ${b.title} – gratis zum Herunterladen und sofort Loslegen.</p>
-          <a href="${sample.payhip_url}" class="mt-auto self-start bg-primary text-on-primary px-5 py-3 rounded-full font-bold text-sm">Gleich herunterladen</a>
+          <a href="${sample.payhip_url}" class="mt-auto self-start bg-primary text-on-primary px-5 py-3 rounded-full font-bold text-sm">Herunterladen</a>
         </article>` : ''}`;
   }).join('');
 
@@ -199,9 +199,9 @@ function renderShopProducts() {
 
   grid.innerHTML = visible.map(p => `
     <a href="${p.payhip_url}" target="_blank" rel="noopener noreferrer"
-       class="group bg-surface rounded-2xl overflow-hidden shadow-md border border-surface-container-high hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+       data-free="${p.price === 'kostenlos'}" class="group bg-surface rounded-2xl overflow-hidden shadow-md border border-surface-container-high hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
       <div class="relative aspect-square bg-surface-container overflow-hidden">
-        <span class="badge" data-free="${p.price === 'kostenlos'}">${p.type || ''}</span>
+        <span class="badge" data-kind="${p.type}">${p.type === 'Ausmalbilder' ? '✎' : p.type === 'Schlafliederbundle' ? '☾' : '♫'} ${p.type || ''}</span>
         ${p.cover
           ? `<img src="${p.cover}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
           : `<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined text-text-muted text-5xl">music_note</span></div>`
@@ -212,7 +212,7 @@ function renderShopProducts() {
         <p class="font-bold font-headline text-on-surface text-sm leading-tight">${p.title}</p>
         <div class="mt-auto flex flex-wrap gap-2 items-center justify-between pt-2">
           <span class="font-bold text-on-surface">${p.price || ''}</span>
-          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">${p.price === 'kostenlos' ? 'Gleich herunterladen' : 'Kaufen'}</span>
+          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">${p.price === 'kostenlos' ? 'Herunterladen' : 'Kaufen'}</span>
         </div>
       </div>
     </a>`).join('');
@@ -253,8 +253,9 @@ function renderYouTubeVideos() {
     X4An0e05vk8: 'Der Mond hat Schluckauf'
   };
   const tracks = youtubeVideos.map(video =>
-    video.embed_code?.match(/embed\/([a-zA-Z0-9_-]{11})/)?.[1]
-  ).filter(Boolean).map((id, i) => ({
+    ({ audio: video.preview_url, id: video.embed_code?.match(/embed\/([a-zA-Z0-9_-]{11})/)?.[1] })
+  ).filter(track => track.id).map(({id, audio}, i) => ({
+    audio,
     id,
     title: titles[id] || `HörMäuschen – Lied ${i + 1}`,
     type: id === 'X4An0e05vk8' ? 'Schlaflied' : 'Kinderlied',
@@ -269,6 +270,10 @@ function renderYouTubeVideos() {
     <article>
       <div class="screen"></div>
       <small></small><h3 aria-live="polite"></h3>
+      <audio preload="metadata"></audio>
+      <label class="timeline" hidden>
+        <span>0:00</span><input type="range" aria-label="Position der Hörprobe" min="0" value="0" step="0.1"><span>0:00</span>
+      </label>
       <div class="controls">
         <button class="listen">▷ &nbsp; Anhören</button>
         <button aria-label="Vorheriges Lied">|◀</button>
@@ -281,6 +286,30 @@ function renderYouTubeVideos() {
   const screen = grid.querySelector('.screen');
   const buttons = grid.querySelectorAll('.tracks button');
   const [listen, previous, next] = grid.querySelectorAll('.controls button');
+  const audio = grid.querySelector('audio');
+  const timeline = grid.querySelector('.timeline');
+  const seek = timeline.querySelector('input');
+  const [elapsed, duration] = timeline.querySelectorAll('span');
+  const time = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+  audio.onloadedmetadata = () => {
+    seek.max = audio.duration;
+    duration.textContent = time(audio.duration);
+    timeline.hidden = false;
+  };
+  audio.ontimeupdate = () => {
+    seek.value = audio.currentTime;
+    elapsed.textContent = time(audio.currentTime);
+  };
+  seek.oninput = () => { audio.currentTime = Number(seek.value); };
+  audio.onplay = () => { listen.textContent = 'Ⅱ Pause'; };
+  audio.onpause = () => { if (audio.hasAttribute('src')) listen.textContent = '▷ Anhören'; };
+  function useVideo() {
+    audio.removeAttribute('src');
+    audio.load();
+    timeline.hidden = true;
+    listen.textContent = '▷ Auf YouTube anhören';
+  }
+  audio.onerror = useVideo;
   let current = 0;
   function select(i) {
     current = (i + tracks.length) % tracks.length;
@@ -289,9 +318,21 @@ function renderYouTubeVideos() {
     grid.querySelector('h3').textContent = track.title;
     grid.querySelector('small').textContent = track.type;
     buttons.forEach((button, j) => button.setAttribute('aria-pressed', j === current));
+    useVideo();
+    if (track.audio) {
+      audio.src = track.audio;
+      listen.textContent = '▷ Anhören';
+    }
     listen.hidden = false;
   }
   listen.onclick = () => {
+    if (audio.hasAttribute('src')) {
+      if (audio.paused) audio.play().catch(error => {
+        if (error.name !== 'AbortError') useVideo();
+      });
+      else audio.pause();
+      return;
+    }
     const track = tracks[current];
     screen.innerHTML = `<iframe title="${track.title}" src="https://www.youtube.com/embed/${track.id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     listen.hidden = true;

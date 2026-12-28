@@ -41,23 +41,22 @@ body .glass-nav { background: #ffffffed; }
 #books-list p { margin-bottom: 10px; }
 #shop-grid .font-headline { font-size: 16px; }
 #shop-grid .badge { position: absolute; z-index: 1; left: 12px; top: 12px; border-radius: 30px; background: #fffffff5; color: #176d9f; font-size: 12px; padding: 6px 12px; }
-#shop-grid .badge[data-free=true] { background: #128972; color: white; }
 #shop-grid .p-4 { padding: 20px 17px; gap: 10px; }
 #shop-grid .mt-auto { padding-top: 20px; }
 #shop-grid .rounded-full { padding: 10px 18px; font-size: 14px; }
 #youtube-grid, .portrait { display: grid; gap: 28px; }
 #youtube-grid article { min-width: 0; }
 .screen > * { width: 100%; aspect-ratio: 1; border-radius: 22px; object-fit: cover; margin-bottom: 12px; }
-#youtube-grid article small { color: #b95059; }
+#youtube-grid article small { color: #9b5900; }
 #youtube-grid h3 { font-size: 21px; }
 .tracks button { display: flex; align-items: center; gap: 14px; padding: 12px; width: 100%; border-radius: 50px; border: 1px solid #e2ebf3; background: white; margin-bottom: 10px; text-align: left; font-size: 15px; }
 .tracks img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
 .tracks small { display: block; color: #796c68; margin-top: 5px; }
-.tracks button[aria-pressed=true] { background: #ffefef; border-color: #fa9696; }
-.tracks button[aria-pressed=true]::after { content: '♫'; color: #c44d5c; margin-left: auto; margin-right: 8px; }
+.tracks button[aria-pressed=true] { background: #fff6e7; border-color: #f6bc5e; }
+.tracks button[aria-pressed=true]::after { content: '♫'; color: #a45c00; margin-left: auto; margin-right: 8px; }
 .controls { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
 .controls button { padding: 10px 12px; }
-.controls .listen { background: #f4a5a5; color: #622c38; font-weight: 600; padding: 14px 24px; }
+.controls .listen { background: #ffcd75; color: #573509; font-weight: 600; padding: 14px 24px; }
 .portrait { align-items: center; }
 .portrait img { max-width: 470px; margin: auto; }
 .quote { background: linear-gradient(90deg,#d0eef9,white); border-left: 4px solid #3ba8df; padding: 20px 24px; font-weight: 600; color: #1e2a35; }
@@ -83,3 +82,14 @@ body .glass-nav { background: #ffffffed; }
   #shop-filters button { padding: 8px 10px; font-size: 13px; }
   #youtube-grid article { padding: 16px; }
 }
+#hoerprobe, #buecher { background: #f7f9fc; }
+#shop-grid .badge { color: #b13b51; font-size: 12px; }
+#shop-grid .badge[data-kind="Ausmalbilder"] { background: #087a67; color: white; }
+#shop-grid .badge[data-kind="Schlafliederbundle"] { color: #945400; }
+#shop-grid a[data-free=true] .mt-auto { color: #087a67; }
+#shop-grid .mt-auto .rounded-full { padding: 9px 14px; font-size: 13px; }
+#shop-grid a[data-free=true] .rounded-full { background: white; color: #126a9c; border: 1px solid #badef4; }
+.timeline:not([hidden]) { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.timeline input { min-width: 0; flex: 1; accent-color: #edaa39; }
+.controls { flex-wrap: wrap; }
+.controls .listen { padding: 12px 16px; font-size: 14px; }
