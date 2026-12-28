@@ -171,7 +171,7 @@ function renderBooks() {
         <div class="flex flex-wrap gap-2 mt-auto">${buttons}</div>
       </article>
       ${sample ? `
-        <article>
+        <article id="gratis">
           <img src="${sample.cover}" alt="${sample.title}" />
           <h3>${sample.title}</h3>
           <p>Erste Ausmalbilder rund um ${b.title} – gratis zum Herunterladen und sofort Loslegen.</p>
