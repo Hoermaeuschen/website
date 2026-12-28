@@ -161,16 +161,12 @@ function renderBooks() {
   const stores = [
     { key: 'amazon_url', label: 'Zum Malbuch auf Amazon', icon: 'shopping_bag', primary: true },
     { key: 'etsy_url',   label: 'Zum Malbuch auf Etsy',   icon: 'storefront' },
-    { key: 'payhip_url', label: 'Zum Download auf Payhip', icon: 'download' },
+    { key: 'payhip_url', label: 'Malbuch herunterladen', icon: 'download' },
   ];
 
   list.innerHTML = visible.map(b => {
-    const paragraphs = (b.description || '')
-      .split(/\n\s*\n/)
-      .map(t => t.trim())
-      .filter(Boolean)
-      .map(t => `<p>${t}</p>`)
-      .join('');
+    const sample = shopProducts.find(p => p.visible && p.price === 'kostenlos' &&
+      p.title.startsWith(b.title) && p.payhip_url && p.cover);
 
     const buttons = stores
       .filter(s => b[s.key])
@@ -187,17 +183,17 @@ function renderBooks() {
       .join('');
 
     return `
-      <article class="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center lg:items-start">
-        <div class="w-full lg:w-1/5 flex-shrink-0 lg:order-2">
-          <img src="${b.cover}" alt="${b.title}" loading="lazy"
-               class="w-full rounded-2xl shadow-2xl object-cover" />
-        </div>
-        <div class="w-full lg:flex-1 space-y-5 lg:order-1">
-          <h3 class="text-xl font-bold font-headline text-on-surface">${b.headline || b.title}</h3>
-          <div class="space-y-4 text-lg text-text-muted leading-relaxed">${paragraphs}</div>
-          ${buttons ? `<div class="flex flex-wrap gap-3 pt-2">${buttons}</div>` : ''}
-        </div>
-      </article>`;
+      <article class="flex flex-col items-center gap-5 text-center">
+        <img src="${b.cover}" alt="${b.title}" loading="lazy" class="w-full h-80 object-contain" />
+        <h3 class="text-xl font-bold">${b.title}</h3>
+        <div class="flex flex-wrap justify-center gap-3">${buttons}</div>
+      </article>
+      ${sample ? `
+        <article class="flex flex-col items-center gap-5 text-center">
+          <img src="${sample.cover}" alt="${sample.title}" loading="lazy" class="w-full h-80 object-contain" />
+          <h3 class="text-xl font-bold">Kostenloses Probepaket</h3>
+          <a href="${sample.payhip_url}" class="bg-primary text-on-primary px-6 py-3 rounded-full font-bold text-sm">Herunterladen</a>
+        </article>` : ''}`;
   }).join('');
 
   section.classList.remove('hidden');
@@ -230,12 +226,32 @@ function renderShopProducts() {
       <div class="p-4 flex flex-col gap-2 flex-1">
         <p class="text-xs font-bold text-primary uppercase tracking-widest">${p.type || ''}</p>
         <p class="font-bold font-headline text-on-surface text-sm leading-tight">${p.title}</p>
-        <div class="mt-auto flex items-center justify-between pt-2">
+        <div class="mt-auto flex flex-wrap gap-2 items-center justify-between pt-2">
           <span class="font-bold text-on-surface">${p.price || ''}</span>
-          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">Kaufen</span>
+          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">${p.price === 'kostenlos' ? 'Herunterladen' : 'Kaufen'}</span>
         </div>
       </div>
     </a>`).join('');
+
+  const filters = document.getElementById('shop-filters');
+  const categories = {
+    Alle: () => true,
+    Lieder: p => /lied/i.test(p.type),
+    Malspass: p => /mal/i.test(p.type),
+    Kostenlos: p => p.price === 'kostenlos',
+  };
+  filters.replaceChildren();
+  for (const [name, matches] of Object.entries(categories)) {
+    if (!visible.some(matches)) continue;
+    const button = document.createElement('button');
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(name === 'Alle'));
+    button.onclick = () => {
+      for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+      visible.forEach((product, i) => { grid.children[i].hidden = !matches(product); });
+    };
+    filters.append(button);
+  }
 }
 
 // ============================================================

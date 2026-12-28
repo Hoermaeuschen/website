@@ -124,6 +124,10 @@
 
     /* --- Spotify embed --- */
     .spotify-embed { border-radius: 12px; overflow: hidden; }
+    section h2, section h3, #home h1 { color: #126a9c; }
+    #shop-filters button { padding: .55rem 1rem; border-radius: 2rem; color: #126a9c; background: #eaf6fc; font-weight: 700; }
+    #shop-filters button[aria-pressed=true] { background: #126a9c; color: white; }
+    #shop-grid [hidden] { display: none; }
   </style>
 </head>
 
@@ -357,10 +361,10 @@
 
     <div class="text-center mb-10 reveal">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-3">
-        Lieder entdecken
+        Hör doch mal rein!
       </h2>
       <p class="text-text-muted max-w-xl mx-auto leading-relaxed">
-        Kinderlieder und gefühlvolle Songs direkt hier anhören.
+        Entdecke unsere Lieder zum Mitsingen, Mitmachen, Träumen und Kuscheln.
       </p>
     </div>
 
@@ -391,7 +395,7 @@
     </div>
 
     <!-- Populated by JS from songs.json → books -->
-    <div id="books-list" class="space-y-20"></div>
+    <div id="books-list" class="grid md:grid-cols-2 gap-10 max-w-3xl mx-auto"></div>
 
   </div>
 </section>
@@ -412,19 +416,14 @@
     </div>
 
     <!-- Shop grid — populated by JS from songs.json → shop_products -->
-    <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 reveal">
+    <div id="shop-filters" role="group" aria-label="Kategorien" class="flex flex-wrap justify-center gap-3 mb-8"></div>
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 reveal">
       <!-- Populated by JS -->
     </div>
 
-    <!-- Payhip store CTA -->
-    <div class="text-center mt-12 reveal">
-      <a href="https://payhip.com/HoerMaeuschen" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-base hover:bg-primary-dark hover:scale-105 transition-all duration-300 shadow-lg shadow-primary/25">
-        <span class="material-symbols-outlined text-xl">store</span>
-        Zum Shop
-      </a>
-    </div>
-
+    <p class="text-center mt-12 text-text-muted">
+      Noch mehr Lieder entdecken? <a class="underline font-bold" href="#hoerprobe">Hier geht’s zu den Hörproben.</a>
+    </p>
   </div>
 </section>
 
@@ -436,7 +435,7 @@
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
 
     <div class="text-center mb-12 reveal">
-      <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface">Über HörMäuschen</h2>
+      <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface">Über mich</h2>
     </div>
 
     <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center lg:items-stretch reveal">
@@ -450,18 +449,9 @@
 
       <!-- Text (order-2 on mobile, order-1 on desktop) -->
       <div class="order-2 lg:order-1 flex-1 space-y-5 text-lg text-text-muted leading-relaxed">
-        <p>
-          Ich bin Nicole, Mama von zwei Kindern, und Musik begleitet mich schon seit vielen Jahren durch den Alltag.
-        </p>
-        <p>
-          Aus dem Wunsch, Kinderlieder zu schaffen, die Gefühle von Kindern ernst nehmen und liebevoll ausdrücken, ist HörMäuschen entstanden.
-        </p>
-        <p>
-          Heute entstehen bei mir Lieder, Geschichten, Bücher und kreative Inhalte für Kinder und Familien. Inspiriert von meinen Kindern, unserem Familienalltag und den kleinen und grossen Momenten des Lebens.
-        </p>
-        <p class="font-semibold text-on-surface">
-          Musik, Fantasie, Geborgenheit und Kreativität. Das ist HörMäuschen.
-        </p>
+        <p>Ich bin Nicole, Mama von zwei Kindern, und Musik begleitet mich schon seit vielen Jahren durch den Alltag.</p>
+        <p>Aus dem Wunsch, Kinderlieder zu schaffen, die die Gefühle von Kindern ernst nehmen und liebevoll ausdrücken, ist HörMäuschen entstanden.</p>
+        <p>Heute entstehen bei mir Lieder, Geschichten, Bücher und kreative Inhalte für Kinder und Familien – inspiriert von meinen Kindern, unserem Familienalltag und den kleinen und grossen Momenten des Lebens.</p>
       </div>
 
     </div>
