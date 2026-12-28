@@ -12,15 +12,29 @@ body .glass-nav { background: #ffffffed; }
 }
 #home h1 { letter-spacing: -.045em; line-height: 1.08; }
 #home h1 span { color: #268fbe; box-shadow: inset 0 -12px #d0eef9; }
-#home img, .portrait img { max-width: 400px; border-radius: 24px; box-shadow: 0 14px 46px #24374620; }
+#home img {
+  max-width: 400px;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent 100%);
+}
+.portrait img { max-width: 400px; border-radius: 24px; box-shadow: 0 14px 46px #24374620; }
 #home a { padding: 12px 36px; }
-#streaming-bar-section { border-block: 1px solid #e2ebf3; }
-#streaming-bar a, .controls button {
+#streaming-bar-section { background: #ddf3fc; padding-block: 26px; }
+#streaming-bar-section p { color: #176b99; font-size: 1.25rem; }
+.controls button {
   background: #f7f9fb; border: 1px solid #e2ebf3; color: #526679;
   padding: 8px 18px; border-radius: 50px; font-weight: 400;
 }
-#streaming-bar a:hover, .tracks button:hover { border-color: #3ba8df; }
-#streaming-bar svg { display: none; }
+#streaming-bar a {
+  background: white; color: #164c70; border-color: #b6deef;
+  min-height: 46px; padding: 10px 18px; box-shadow: 0 3px 8px #18578412;
+}
+#streaming-bar a:hover, #streaming-bar a:focus-visible { border-color: #147db3; }
+@media (max-width: 480px) {
+  #streaming-bar { gap: 8px; }
+  #streaming-bar a { padding-inline: 10px; gap: 6px; }
+}
+.tracks button:hover { border-color: #3ba8df; }
 .intro p, #home p:not(.welcome) { font-weight: 300; font-size: 18px; line-height: 1.72; }
 #buecher .intro p, #shop .intro p, #hoerprobe .intro p { max-width: 800px; }
 .intro h2, .portrait h2 { letter-spacing: -.03em; margin-bottom: 12px; }
