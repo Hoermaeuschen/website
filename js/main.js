@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   loadContent();
   initMobileMenu();
   initNavHighlight();
-  initReveal();
   initFaq();
 });
 
@@ -33,7 +32,7 @@ async function loadContent() {
     renderStreamingBar();
     renderFooterStreamingLinks();
     renderYouTubeVideos();
-    renderSpotifyEmbed();
+
     renderPlatformLinks();
     renderShopProducts();
     renderBooks();
@@ -111,23 +110,6 @@ function renderFooterStreamingLinks() {
 }
 
 // ============================================================
-// SPOTIFY EMBED
-// ============================================================
-
-function renderSpotifyEmbed() {
-  const container = document.getElementById('spotify-embed-container');
-  if (!container || !artistStreaming.spotify) return;
-
-  const match = artistStreaming.spotify.match(/artist\/([a-zA-Z0-9]+)/);
-  if (!match) return;
-
-  const artistId = match[1];
-  // theme=0 is Spotify's neutral dark player. theme=1 tints it from the artist
-  // artwork, which renders red — and being cross-origin it cannot be restyled here.
-  container.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/${artistId}?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-}
-
-// ============================================================
 // PLATFORM LINKS
 // ============================================================
 
@@ -147,7 +129,7 @@ function renderPlatformLinks() {
 }
 
 // ============================================================
-// BOOKS — feature rows (cover left, text right)
+// BOOKS — Malbuch und Probepaket
 // ============================================================
 
 function renderBooks() {
@@ -159,47 +141,49 @@ function renderBooks() {
   if (!visible.length) return;
 
   const stores = [
-    { key: 'amazon_url', label: 'Zum Malbuch auf Amazon', icon: 'shopping_bag', primary: true },
-    { key: 'etsy_url',   label: 'Zum Malbuch auf Etsy',   icon: 'storefront' },
-    { key: 'payhip_url', label: 'Zum Download auf Payhip', icon: 'download' },
+    { key: 'amazon_url', label: 'Bei Amazon' },
+    { key: 'etsy_url',   label: 'Zum Malbuch auf Etsy' },
+    { key: 'payhip_url', label: 'Als Download', primary: true },
   ];
 
   list.innerHTML = visible.map(b => {
-    const paragraphs = (b.description || '')
-      .split(/\n\s*\n/)
-      .map(t => t.trim())
-      .filter(Boolean)
-      .map(t => `<p>${t}</p>`)
-      .join('');
+    const sample = shopProducts.find(p => p.visible && p.price === 'kostenlos' &&
+      p.title.startsWith(b.title) && p.payhip_url && p.cover);
 
     const buttons = stores
       .filter(s => b[s.key])
       .map(s => `
         <a href="${b[s.key]}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm transition-all duration-300 ${
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold text-sm transition-all duration-300 ${
              s.primary
                ? 'bg-primary text-on-primary hover:bg-primary-dark hover:scale-105 shadow-lg shadow-primary/25'
                : 'border-2 border-primary text-primary hover:bg-primary hover:text-on-primary'
            }">
-          <span class="material-symbols-outlined text-xl">${s.icon}</span>
           ${s.label}
         </a>`)
       .join('');
 
     return `
-      <article class="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center lg:items-start">
-        <div class="w-full lg:w-1/5 flex-shrink-0 lg:order-2">
-          <img src="${b.cover}" alt="${b.title}" loading="lazy"
-               class="w-full rounded-2xl shadow-2xl object-cover" />
-        </div>
-        <div class="w-full lg:flex-1 space-y-5 lg:order-1">
-          <h3 class="text-xl font-bold font-headline text-on-surface">${b.headline || b.title}</h3>
-          <div class="space-y-4 text-lg text-text-muted leading-relaxed">${paragraphs}</div>
-          ${buttons ? `<div class="flex flex-wrap gap-3 pt-2">${buttons}</div>` : ''}
+      <article>
+        <img src="${b.cover}" alt="${b.title}">
+        <div><h3>${b.title}</h3>
+          <p>Begleite Pino auf den Bauernhof und erwecke seine kleine Welt mit deinen Lieblingsfarben zum Leben.</p>
+          <div class="flex flex-wrap gap-2">${buttons}</div>
+          ${sample ? '<a class="try" href="#gratis">Kostenlos ausprobieren</a>' : ''}
         </div>
       </article>`;
   }).join('');
 
+  const gift = document.getElementById('gratis');
+  const sample = shopProducts.find(p => p.visible && p.price === 'kostenlos' && p.payhip_url && p.type === 'Ausmalbilder');
+  if (sample) {
+    gift.innerHTML = `<img src="assets/geschenk.webp" alt="">
+      <div><h2 class="font-headline">Ein kleines Geschenk von Pino</h2>
+      <p>Ein paar Buntstifte, ein Platz am Küchentisch und schon geht’s los. Hol dir kostenlose Ausmalbilder aus Pinos Bauernhofwelt.</p>
+      <a class="gold" href="${sample.payhip_url}">Gratis-Probepaket herunterladen</a></div>`;
+    gift.classList.remove('hidden');
+    if (location.hash === '#gratis') gift.scrollIntoView();
+  }
   section.classList.remove('hidden');
 }
 
@@ -207,21 +191,55 @@ function renderBooks() {
 // SHOP PRODUCTS
 // ============================================================
 
+const descriptions = {
+  'Alle meine Gefühle': 'Wut im Bauch oder Freude bis in die Zehenspitzen? Singt zusammen darüber, wie sich das anfühlt.',
+  'So wie du bist': 'Ein Lied zum Ankuscheln und Erinnern. Du bist wertvoll, genau so, wie du bist.',
+  '5 zauberhafte Schlaflieder': 'Fünf Lieder für die Zeit zwischen Zähneputzen und dem letzten Gutenachtkuss. Das Druckpaket ist separat geplant.',
+  'Pino auf dem Bauernhof': 'Entdeckt Pinos Bauernhof mit euren Lieblingsfarben. Als Download oder als gedrucktes Buch erhältlich.'
+};
+
 function renderShopProducts() {
   const grid = document.getElementById('shop-grid');
   if (!grid) return;
 
   const visible = shopProducts.filter(p => p.visible === true && p.payhip_url && !p.payhip_url.includes('XXXXX'));
 
+  visible.push(...books.filter(b => b.visible && b.payhip_url).map(b => ({ ...b, type: 'Malbuch' })));
+  visible.sort((a,b) => Number(/bundle/i.test(b.type)) - Number(/bundle/i.test(a.type)));
+  const describe = p => descriptions[p.title] || p.description ||
+    (p.price === 'kostenlos' ? 'Ein paar Seiten zum Ausprobieren, bevor ihr euch für das Malbuch entscheidet.' : '');
+  const key = p => encodeURIComponent(p.payhip_url.split('/').pop());
+  const detail = document.getElementById('produkt');
+  function showProduct() {
+    const p = visible.find(item => location.hash === '#produkt-' + key(item));
+    if (!p) return detail.close();
+    const music = /lied/i.test(p.type);
+    const sample = p.price === 'kostenlos';
+    detail.innerHTML = `<form method="dialog"><button aria-label="Schliessen">×</button></form>
+      <img src="${p.cover}" alt="${p.type}">
+      <h2 id="produktname" class="font-headline">${p.title}</h2>
+      <p>${describe(p)}</p>
+      <p>Unser Tipp · ${music ? (p.type === 'Kinderlied' ? 'ab dem Kindergartenalter' : 'auch für die Kleinsten zum gemeinsamen Hören') : 'ab dem Vorschulalter mit Begleitung'}</p>
+      <a class="gold" href="${p.payhip_url}">${sample ? 'Gratis herunterladen' : 'Download kaufen'}${!sample && p.price ? ' · ' + p.price : ''}</a>
+      ${p.amazon_url ? `<a class="try" href="${p.amazon_url}">Gedrucktes Buch bei Amazon</a>` : ''}
+      ${p.title === 'Alle meine Gefühle' ? '<a class="try" href="#hoerprobe">Zum Musikplayer</a>' : ''}`;
+    if (!detail.open) detail.showModal();
+  }
+  detail.onclose = () => {
+    if (location.hash.startsWith('#produkt-')) history.replaceState(null, '', '#shop');
+  };
+  window.addEventListener('hashchange', showProduct);
+  showProduct();
   if (!visible.length) {
     grid.innerHTML = `<p class="col-span-full text-text-muted text-center py-12 italic">Produkte werden bald hinzugefügt.</p>`;
     return;
   }
 
   grid.innerHTML = visible.map(p => `
-    <a href="${p.payhip_url}" target="_blank" rel="noopener noreferrer"
-       class="group bg-surface rounded-2xl overflow-hidden shadow-md border border-surface-container-high hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-      <div class="aspect-square bg-surface-container overflow-hidden">
+    <a href="#produkt-${key(p)}"
+       data-free="${p.price === 'kostenlos'}" class="group bg-surface rounded-2xl overflow-hidden shadow-md border border-surface-container-high hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+      <div class="relative aspect-square bg-surface-container overflow-hidden">
+        <span class="badge" data-kind="${p.type}">${p.type === 'Ausmalbilder' ? '✎' : p.type === 'Schlafliederbundle' ? '☾' : '♫'} ${p.type || ''}</span>
         ${p.cover
           ? `<img src="${p.cover}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
           : `<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined text-text-muted text-5xl">music_note</span></div>`
@@ -230,12 +248,35 @@ function renderShopProducts() {
       <div class="p-4 flex flex-col gap-2 flex-1">
         <p class="text-xs font-bold text-primary uppercase tracking-widest">${p.type || ''}</p>
         <p class="font-bold font-headline text-on-surface text-sm leading-tight">${p.title}</p>
-        <div class="mt-auto flex items-center justify-between pt-2">
-          <span class="font-bold text-on-surface">${p.price || ''}</span>
-          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">Kaufen</span>
+        <p class="text-sm">${describe(p)}</p>
+        <div class="mt-auto flex flex-wrap gap-2 items-center justify-between pt-2">
+          <span class="font-bold text-on-surface">${p.price || 'Preis beim Anbieter'}</span>
+          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">Mehr entdecken</span>
         </div>
       </div>
     </a>`).join('');
+
+  const filters = document.getElementById('shop-filters');
+  const categories = {
+    Alle: () => true,
+    Lieder: p => /lied/i.test(p.type),
+    Malbücher: p => /mal/i.test(p.type),
+    Geschichten: p => /geschichte/i.test(p.type),
+    Themenpakete: p => /bundle|paket/i.test(p.type),
+    Gratis: p => p.price === 'kostenlos',
+  };
+  filters.replaceChildren();
+  for (const [name, matches] of Object.entries(categories)) {
+    if (!visible.some(matches)) continue;
+    const button = document.createElement('button');
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(name === 'Alle'));
+    button.onclick = () => {
+      for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+      visible.forEach((product, i) => { grid.children[i].hidden = !matches(product); });
+    };
+    filters.append(button);
+  }
 }
 
 // ============================================================
@@ -246,19 +287,107 @@ function renderYouTubeVideos() {
   const grid = document.getElementById('youtube-grid');
   if (!grid) return;
 
-  const active = youtubeVideos.filter(v => v.embed_code && v.embed_code.trim());
-
-  if (!active.length) {
-    grid.innerHTML = '<p class="text-text-muted text-center col-span-full py-12 italic">Hörproben werden bald hinzugefügt.</p>';
+  const titles = {
+    xsf8JAjZgnI: 'Alle meine Gefühle',
+    cb6ZKqJ9SPE: 'Hurra, wir kommen in die Schule!',
+    'aL-Hxjwi5dA': 'Dino-Alarm!',
+    X4An0e05vk8: 'Der Mond hat Schluckauf'
+  };
+  const tracks = youtubeVideos.map(video =>
+    ({ audio: video.preview_url, id: video.embed_code?.match(/embed\/([a-zA-Z0-9_-]{11})/)?.[1] })
+  ).filter(track => track.id).map(({id, audio}, i) => ({
+    audio,
+    id,
+    title: titles[id] || `HörMäuschen – Lied ${i + 1}`,
+    type: id === 'X4An0e05vk8' ? 'Schlaflied' : 'Kinderlied',
+    cover: id === 'xsf8JAjZgnI' ? 'assets/song covers/Alle meine Gefühle-Cover.jpg'
+      : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+  }));
+  if (!tracks.length) {
+    grid.textContent = 'Hörproben werden bald hinzugefügt.';
     return;
   }
-
-  // Paste the full YouTube <iframe> embed code directly from YouTube → Share → Einbetten.
-  // The wrapper forces the iframe to fill the responsive aspect-ratio container.
-  grid.innerHTML = active.map(v => `
-    <div class="flex-shrink-0 w-72 aspect-video rounded-2xl overflow-hidden shadow-xl yt-embed">
-      ${v.embed_code}
-    </div>`).join('');
+  grid.innerHTML = `
+    <article>
+      <div class="screen"></div>
+      <small></small><h3 aria-live="polite"></h3>
+      <audio preload="metadata"></audio>
+      <label class="timeline" hidden>
+        <span>0:00</span><input type="range" aria-label="Position der Hörprobe" min="0" value="0" step="0.1"><span>0:00</span>
+      </label>
+      <div class="controls">
+        <button class="listen">▷ &nbsp; Anhören</button>
+        <button aria-label="Vorheriges Lied">|◀</button>
+        <button aria-label="Nächstes Lied">▶|</button>
+      </div>
+      <div class="purchase"></div>
+      <a class="try" href="#streaming-bar-section">Auf Musikplattformen hören</a>
+    </article>
+    <div class="tracks">${tracks.map(t => `
+      <button><img src="${t.cover}" alt=""><span>${t.title}<small>${t.type}</small></span></button>
+    `).join('')}</div>`;
+  const screen = grid.querySelector('.screen');
+  const buttons = grid.querySelectorAll('.tracks button');
+  const [listen, previous, next] = grid.querySelectorAll('.controls button');
+  const audio = grid.querySelector('audio');
+  const timeline = grid.querySelector('.timeline');
+  const seek = timeline.querySelector('input');
+  const [elapsed, duration] = timeline.querySelectorAll('span');
+  const time = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+  audio.onloadedmetadata = () => {
+    seek.max = audio.duration;
+    duration.textContent = time(audio.duration);
+    timeline.hidden = false;
+  };
+  audio.ontimeupdate = () => {
+    seek.value = audio.currentTime;
+    elapsed.textContent = time(audio.currentTime);
+  };
+  seek.oninput = () => { audio.currentTime = Number(seek.value); };
+  audio.onplay = () => { listen.textContent = 'Ⅱ Pause'; };
+  audio.onpause = () => { if (audio.hasAttribute('src')) listen.textContent = '▷ Anhören'; };
+  function useVideo() {
+    audio.removeAttribute('src');
+    audio.load();
+    timeline.hidden = true;
+    listen.textContent = '▷ Auf YouTube anhören';
+  }
+  audio.onerror = useVideo;
+  let current = 0;
+  function select(i) {
+    current = (i + tracks.length) % tracks.length;
+    const track = tracks[current];
+    const offer = shopProducts.find(p => p.visible && p.title === track.title && p.payhip_url && !p.payhip_url.includes('XXXXX'));
+    grid.querySelector('.purchase').innerHTML = offer
+      ? `<p>${descriptions[track.title] || ''}</p><a class="gold" href="${offer.payhip_url}">Lied kaufen · ${offer.price}</a>` : '';
+    screen.innerHTML = `<img src="${track.cover}" alt="">`;
+    grid.querySelector('h3').textContent = track.title;
+    grid.querySelector('small').textContent = track.type;
+    buttons.forEach((button, j) => button.setAttribute('aria-pressed', j === current));
+    useVideo();
+    if (track.audio) {
+      audio.src = track.audio;
+      listen.textContent = '▷ Anhören';
+    }
+    listen.hidden = false;
+  }
+  listen.onclick = () => {
+    if (audio.hasAttribute('src')) {
+      if (audio.paused) audio.play().catch(error => {
+        if (error.name !== 'AbortError') useVideo();
+      });
+      else audio.pause();
+      return;
+    }
+    const track = tracks[current];
+    screen.innerHTML = `<iframe title="${track.title}" src="https://www.youtube.com/embed/${track.id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    listen.hidden = true;
+    screen.querySelector('iframe').focus();
+  };
+  previous.onclick = () => select(current - 1);
+  next.onclick = () => select(current + 1);
+  buttons.forEach((button, i) => button.onclick = () => select(i));
+  select(0);
 }
 
 // ============================================================
@@ -326,19 +455,6 @@ function initNavHighlight() {
   }, { rootMargin: '-30% 0px -60% 0px' });
 
   sections.forEach(s => observer.observe(s));
-}
-
-// ============================================================
-// SCROLL REVEAL
-// ============================================================
-
-function initReveal() {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
 // ============================================================
