@@ -170,7 +170,6 @@ body .glass-nav { background: #ffffffed; }
 #fragen summary { cursor:pointer; font-weight:700; color:#17496b; }
 #fragen details[open] summary { margin-bottom:12px; }
 footer.bg-on-surface { background:radial-gradient(circle at 85% 20%,#304878,transparent 44%),#152e54; color:#dae8ff; }
-footer .lg\:w-1\/3::before { content:'✧　 ✦　 ⋆'; color:#ffda83; }
 @media(max-width:760px) {
   #books-list article, #gratis:not(.hidden) { flex-direction:column; text-align:center; }
   #books-list article { padding:0; }
