@@ -259,7 +259,7 @@
 
     <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
-        Lieder, Geschichten und Malspass
+        Was möchtest du heute entdecken?
       </h2>
       <p class="text-text-muted max-w-2xl leading-relaxed">
         HörMäuschen verbindet Musik, Fantasie und kreative Ideen für Kinder. Zum Zuhören, Vorlesen, Ausmalen und Entdecken.
@@ -270,9 +270,7 @@
 
       <!-- Lieder -->
       <div class="bg-surface-container-low rounded-2xl p-8 border border-primary/10 shadow-sm flex flex-col gap-4">
-        <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <span class="material-symbols-outlined text-primary text-3xl">music_note</span>
-        </div>
+        <img class="mascot" src="assets/musik.webp" alt="">
         <h3 class="text-xl font-bold font-headline text-on-surface">Lieder</h3>
         <p class="text-text-muted leading-relaxed flex-1">
           Liebevolle Kinderlieder zum Mitsingen, Einschlafen, Mutmachen und Träumen.
@@ -286,32 +284,28 @@
 
       <!-- Geschichten -->
       <div class="bg-surface-container-low rounded-2xl p-8 border border-primary/10 shadow-sm flex flex-col gap-4">
-        <div class="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
-          <span class="material-symbols-outlined text-accent-dark text-3xl">auto_stories</span>
-        </div>
+        <img class="mascot" src="assets/lesen.webp" alt="">
         <h3 class="text-xl font-bold font-headline text-on-surface">Geschichten</h3>
         <p class="text-text-muted leading-relaxed flex-1">
-          Kleine Geschichten aus der HörMäuschen-Welt zum Vorlesen, Anhören oder Eintauchen.
+          Wer leuchtet da vor Pinos Fenster? Entdecke die Vorschau zu «Pino und der kleine Abendstern».
         </p>
-        <a href="#shop"
+        <a href="#abend"
            class="mt-auto inline-flex items-center gap-1 text-primary font-bold text-sm hover:gap-2 transition-all">
-          Im Shop
+          Geschichte im Abendpaket entdecken
           <span class="material-symbols-outlined text-base">arrow_forward</span>
         </a>
       </div>
 
       <!-- Malspass -->
       <div class="bg-surface-container-low rounded-2xl p-8 border border-primary/10 shadow-sm flex flex-col gap-4">
-        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: #f0faf4;">
-          <span class="material-symbols-outlined text-3xl" style="color: #3DBFA3;">palette</span>
-        </div>
+        <img class="mascot" src="assets/malen.webp" alt="">
         <h3 class="text-xl font-bold font-headline text-on-surface">Malspass</h3>
         <p class="text-text-muted leading-relaxed flex-1">
           Ausmalbilder, Suchbilder und Malbücher als digitale Downloads für zuhause.
         </p>
-        <a href="#shop"
+        <a href="#buecher"
            class="mt-auto inline-flex items-center gap-1 text-primary font-bold text-sm hover:gap-2 transition-all">
-          Im Shop
+          Malspass entdecken
           <span class="material-symbols-outlined text-base">arrow_forward</span>
         </a>
       </div>
@@ -328,7 +322,7 @@
 
     <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-3">
-        Lieder entdecken
+        Deine Lieblingslieder
       </h2>
       <p class="text-text-muted max-w-2xl leading-relaxed">
         Hör rein und entdecke Kinderlieder zum Mitsingen, Kuscheln und Träumen.
@@ -347,10 +341,10 @@
 
     <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
-        Bücher &amp; Malbücher
+        Kleine Künstler, grosse Fantasie
       </h2>
       <p class="text-text-muted max-w-2xl leading-relaxed">
-        Zum Ausmalen, Vorlesen und Entdecken – als Buch und als digitaler Download.
+        Welche Farbe hat der Traktor heute? Das entscheidest du!
       </p>
     </div>
 
@@ -363,12 +357,14 @@
 <!-- ============================================================ -->
 <!-- SHOP                                                         -->
 <!-- ============================================================ -->
+<section id="gratis" class="hidden"></section>
+<dialog id="produkt" aria-labelledby="produktname"></dialog>
 <section id="shop" data-nav-section class="py-24 bg-surface">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
     <div class="intro mb-14">
       <h2 class="text-3xl lg:text-4xl font-bold font-headline text-on-surface mb-4">
-        Shop &amp; Downloads
+        Der HörMäuschen-Shop
       </h2>
       <p class="text-text-muted max-w-2xl leading-relaxed">
         Lieder, Ausmalbilder und mehr – direkt zum Herunterladen und Geniessen.
@@ -402,7 +398,7 @@
       </div>
 
       <div class="space-y-5 text-text-muted leading-relaxed">
-        <h2 class="text-3xl lg:text-4xl font-bold font-headline">Über mich</h2>
+        <h2 class="text-3xl lg:text-4xl font-bold font-headline">Hallo, ich bin Nicole – das Herz hinter HörMäuschen.</h2>
         <p>Ich bin Nicole, Mama von zwei Kindern, und Musik begleitet mich schon seit vielen Jahren durch den Alltag.</p>
         <p>Aus dem Wunsch, Kinderlieder zu schaffen, die die Gefühle von Kindern ernst nehmen und liebevoll ausdrücken, ist HörMäuschen entstanden.</p>
         <p>Heute entstehen bei mir Lieder, Geschichten, Bücher und kreative Inhalte für Kinder und Familien – inspiriert von meinen Kindern, unserem Familienalltag und den kleinen und grossen Momenten des Lebens.</p>
@@ -417,6 +413,14 @@
 <!-- ============================================================ -->
 <!-- FOOTER                                                       -->
 <!-- ============================================================ -->
+<section id="fragen">
+  <h2 class="font-headline">Häufige Fragen</h2>
+  <details><summary>Wie erhalte ich meine Bestellung?</summary>Für digitale Produkte führt dich der Kaufknopf zu Payhip. Dort bekommst du nach Abschluss der Bestellung den Download. Das gedruckte Malbuch bestellst du über Amazon.</details>
+  <details><summary>Kann ich die Bilder mehrfach ausdrucken?</summary>Wie oft du die Bilder nutzen darfst, steht in den Bedingungen zum jeweiligen Paket. Falls dort eine Angabe fehlt, frag mich kurz vor dem Nachdrucken.</details>
+  <details><summary>Welches Angebot passt zu meinem Kind?</summary>Für die ersten Malversuche könnt ihr das Gratispaket ausprobieren. Zum gemeinsamen Zuhören eignen sich die Schlaflieder schon vor dem Kindergarten. Für Gespräche über Gefühle sind die beiden Einzellieder ein schöner Einstieg.</details>
+  <details><summary>Darf ich die Materialien im Kindergarten verwenden?</summary>Die Lieder sind für den privaten Gebrauch bestimmt. Schreib mir bitte vor dem Einsatz in einer Gruppe, welches Material du verwenden möchtest. <a href="mailto:info@hoermaeuschen.ch">Nicole kontaktieren</a></details>
+  <details><summary>Wie kann ich bezahlen?</summary>Payhip oder Amazon zeigen dir vor dem Kauf die verfügbaren Zahlungsarten an.</details>
+</section>
 <footer class="bg-on-surface text-surface/70 pt-16 pb-10">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
@@ -424,6 +428,7 @@
 
       <!-- Brand -->
       <div class="lg:w-1/3 space-y-4">
+        <img src="assets/schlaf.webp" alt="Pino schläft" class="w-32 rounded-full" />
         <img src="assets/Logo_definitiv.png" alt="HörMäuschen Logo" class="h-12 w-auto object-contain" />
         <p class="text-sm leading-relaxed max-w-xs">
           Liebevolle Kinderlieder, Geschichten und kreative Downloads.
@@ -446,6 +451,8 @@
         <div>
           <p class="font-bold text-white uppercase tracking-widest text-xs mb-4">Rechtliches</p>
           <ul class="space-y-2.5">
+            <li><a href="#fragen">Häufige Fragen</a></li>
+            <li><a href="mailto:info@hoermaeuschen.ch">Kontakt</a></li>
             <li><a href="impressum.html"   class="hover:text-surface transition-colors">Impressum</a></li>
             <li><a href="datenschutz.html" class="hover:text-surface transition-colors">Datenschutz</a></li>
             <li><a href="agb.html"         class="hover:text-surface transition-colors">AGB</a></li>

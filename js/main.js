@@ -165,20 +165,25 @@ function renderBooks() {
 
     return `
       <article>
-        <img src="${b.cover}" alt="${b.title}" />
-        <h3>${b.title}</h3>
-        <p>${b.description || ''}</p>
-        <div class="flex flex-wrap gap-2 mt-auto">${buttons}</div>
-      </article>
-      ${sample ? `
-        <article id="gratis">
-          <img src="${sample.cover}" alt="${sample.title}" />
-          <h3>${sample.title}</h3>
-          <p>Erste Ausmalbilder rund um ${b.title} – gratis zum Herunterladen und sofort Loslegen.</p>
-          <a href="${sample.payhip_url}" class="mt-auto self-start bg-primary text-on-primary px-5 py-3 rounded-full font-bold text-sm">Herunterladen</a>
-        </article>` : ''}`;
+        <img src="${b.cover}" alt="${b.title}">
+        <div><h3>${b.title}</h3>
+          <p>Begleite Pino auf den Bauernhof und erwecke seine kleine Welt mit deinen Lieblingsfarben zum Leben.</p>
+          <div class="flex flex-wrap gap-2">${buttons}</div>
+          ${sample ? '<a class="try" href="#gratis">Kostenlos ausprobieren</a>' : ''}
+        </div>
+      </article>`;
   }).join('');
 
+  const gift = document.getElementById('gratis');
+  const sample = shopProducts.find(p => p.visible && p.price === 'kostenlos' && p.payhip_url && p.type === 'Ausmalbilder');
+  if (sample) {
+    gift.innerHTML = `<img src="assets/geschenk.webp" alt="">
+      <div><h2 class="font-headline">Ein kleines Geschenk von Pino</h2>
+      <p>Ein paar Buntstifte, ein Platz am Küchentisch und schon geht’s los. Hol dir kostenlose Ausmalbilder aus Pinos Bauernhofwelt.</p>
+      <a class="gold" href="${sample.payhip_url}">Gratis-Probepaket herunterladen</a></div>`;
+    gift.classList.remove('hidden');
+    if (location.hash === '#gratis') gift.scrollIntoView();
+  }
   section.classList.remove('hidden');
 }
 
@@ -186,19 +191,52 @@ function renderBooks() {
 // SHOP PRODUCTS
 // ============================================================
 
+const descriptions = {
+  'Alle meine Gefühle': 'Wut im Bauch oder Freude bis in die Zehenspitzen? Singt zusammen darüber, wie sich das anfühlt.',
+  'So wie du bist': 'Ein Lied zum Ankuscheln und Erinnern. Du bist wertvoll, genau so, wie du bist.',
+  '5 zauberhafte Schlaflieder': 'Fünf Lieder für die Zeit zwischen Zähneputzen und dem letzten Gutenachtkuss. Das Druckpaket ist separat geplant.',
+  'Pino auf dem Bauernhof': 'Entdeckt Pinos Bauernhof mit euren Lieblingsfarben. Als Download oder als gedrucktes Buch erhältlich.'
+};
+
 function renderShopProducts() {
   const grid = document.getElementById('shop-grid');
   if (!grid) return;
 
   const visible = shopProducts.filter(p => p.visible === true && p.payhip_url && !p.payhip_url.includes('XXXXX'));
 
+  visible.push(...books.filter(b => b.visible && b.payhip_url).map(b => ({ ...b, type: 'Malbuch' })));
+  visible.sort((a,b) => Number(/bundle/i.test(b.type)) - Number(/bundle/i.test(a.type)));
+  const describe = p => descriptions[p.title] || p.description ||
+    (p.price === 'kostenlos' ? 'Ein paar Seiten zum Ausprobieren, bevor ihr euch für das Malbuch entscheidet.' : '');
+  const key = p => encodeURIComponent(p.payhip_url.split('/').pop());
+  const detail = document.getElementById('produkt');
+  function showProduct() {
+    const p = visible.find(item => location.hash === '#produkt-' + key(item));
+    if (!p) return detail.close();
+    const music = /lied/i.test(p.type);
+    const sample = p.price === 'kostenlos';
+    detail.innerHTML = `<form method="dialog"><button aria-label="Schliessen">×</button></form>
+      <img src="${p.cover}" alt="${p.type}">
+      <h2 id="produktname" class="font-headline">${p.title}</h2>
+      <p>${describe(p)}</p>
+      <p>Unser Tipp · ${music ? (p.type === 'Kinderlied' ? 'ab dem Kindergartenalter' : 'auch für die Kleinsten zum gemeinsamen Hören') : 'ab dem Vorschulalter mit Begleitung'}</p>
+      <a class="gold" href="${p.payhip_url}">${sample ? 'Gratis herunterladen' : 'Download kaufen'}${!sample && p.price ? ' · ' + p.price : ''}</a>
+      ${p.amazon_url ? `<a class="try" href="${p.amazon_url}">Gedrucktes Buch bei Amazon</a>` : ''}
+      ${p.title === 'Alle meine Gefühle' ? '<a class="try" href="#hoerprobe">Zum Musikplayer</a>' : ''}`;
+    if (!detail.open) detail.showModal();
+  }
+  detail.onclose = () => {
+    if (location.hash.startsWith('#produkt-')) history.replaceState(null, '', '#shop');
+  };
+  window.addEventListener('hashchange', showProduct);
+  showProduct();
   if (!visible.length) {
     grid.innerHTML = `<p class="col-span-full text-text-muted text-center py-12 italic">Produkte werden bald hinzugefügt.</p>`;
     return;
   }
 
   grid.innerHTML = visible.map(p => `
-    <a href="${p.payhip_url}" target="_blank" rel="noopener noreferrer"
+    <a href="#produkt-${key(p)}"
        data-free="${p.price === 'kostenlos'}" class="group bg-surface rounded-2xl overflow-hidden shadow-md border border-surface-container-high hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
       <div class="relative aspect-square bg-surface-container overflow-hidden">
         <span class="badge" data-kind="${p.type}">${p.type === 'Ausmalbilder' ? '✎' : p.type === 'Schlafliederbundle' ? '☾' : '♫'} ${p.type || ''}</span>
@@ -210,9 +248,10 @@ function renderShopProducts() {
       <div class="p-4 flex flex-col gap-2 flex-1">
         <p class="text-xs font-bold text-primary uppercase tracking-widest">${p.type || ''}</p>
         <p class="font-bold font-headline text-on-surface text-sm leading-tight">${p.title}</p>
+        <p class="text-sm">${describe(p)}</p>
         <div class="mt-auto flex flex-wrap gap-2 items-center justify-between pt-2">
-          <span class="font-bold text-on-surface">${p.price || ''}</span>
-          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">${p.price === 'kostenlos' ? 'Herunterladen' : 'Kaufen'}</span>
+          <span class="font-bold text-on-surface">${p.price || 'Preis beim Anbieter'}</span>
+          <span class="text-xs bg-primary text-on-primary px-3 py-1.5 rounded-full font-bold">Mehr entdecken</span>
         </div>
       </div>
     </a>`).join('');
@@ -221,8 +260,10 @@ function renderShopProducts() {
   const categories = {
     Alle: () => true,
     Lieder: p => /lied/i.test(p.type),
-    Malspass: p => /mal/i.test(p.type),
-    Kostenlos: p => p.price === 'kostenlos',
+    Malbücher: p => /mal/i.test(p.type),
+    Geschichten: p => /geschichte/i.test(p.type),
+    Themenpakete: p => /bundle|paket/i.test(p.type),
+    Gratis: p => p.price === 'kostenlos',
   };
   filters.replaceChildren();
   for (const [name, matches] of Object.entries(categories)) {
@@ -279,6 +320,8 @@ function renderYouTubeVideos() {
         <button aria-label="Vorheriges Lied">|◀</button>
         <button aria-label="Nächstes Lied">▶|</button>
       </div>
+      <div class="purchase"></div>
+      <a class="try" href="#streaming-bar-section">Auf Musikplattformen hören</a>
     </article>
     <div class="tracks">${tracks.map(t => `
       <button><img src="${t.cover}" alt=""><span>${t.title}<small>${t.type}</small></span></button>
@@ -314,6 +357,9 @@ function renderYouTubeVideos() {
   function select(i) {
     current = (i + tracks.length) % tracks.length;
     const track = tracks[current];
+    const offer = shopProducts.find(p => p.visible && p.title === track.title && p.payhip_url && !p.payhip_url.includes('XXXXX'));
+    grid.querySelector('.purchase').innerHTML = offer
+      ? `<p>${descriptions[track.title] || ''}</p><a class="gold" href="${offer.payhip_url}">Lied kaufen · ${offer.price}</a>` : '';
     screen.innerHTML = `<img src="${track.cover}" alt="">`;
     grid.querySelector('h3').textContent = track.title;
     grid.querySelector('small').textContent = track.type;

@@ -133,3 +133,47 @@ body .glass-nav { background: #ffffffed; }
   .pages { width:min(85%,300px); margin:auto; }
   #home a { padding:12px 20px; }
 }
+
+/* HörMäuschen-Welt */
+#inhalte, #shop, #fragen { background:#fffcf6; }
+#inhalte .grid > div { background:#e4f5ff; border:0; border-radius:32px; text-align:center; align-items:center; }
+#inhalte .grid > div:nth-child(2) { background:#f0ebff; --tint:#885cc9; }
+#inhalte .grid > div:last-child { background:#e3f7eb; --tint:#158969; }
+.mascot { width:175px; }
+#hoerprobe { background:#f3efff; }
+#buecher { background:#e7f8ee; }
+#books-list { display:block; }
+#books-list article, #gratis:not(.hidden) { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:clamp(24px,6vw,90px); }
+#books-list article { background:none; box-shadow:none; border:none; }
+#books-list img { width:min(65%,280px); aspect-ratio:auto; transform:rotate(-5deg); box-shadow:0 12px 20px #26544329; }
+#books-list article div, #gratis div { max-width:480px; }
+#books-list h3, #gratis h2, #fragen h2, #produkt h2 { font-size:clamp(24px,3vw,34px); font-weight:800; line-height:1.22; color:#17496b; }
+#books-list p, #gratis p, #produkt p { margin:18px 0; line-height:1.7; }
+#gratis { background:#fff3cd; padding:55px 24px; }
+#gratis img { width:210px; }
+.gold { display:inline-block; border-radius:40px; padding:13px 19px; font-weight:800; background:#ffda83; color:#173957; text-align:center; }
+.purchase p { margin:8px 0 16px; }
+.try, #fragen a { display:block; color:#126895; font-weight:700; margin-top:14px; text-decoration:underline; text-underline-offset:4px; }
+#shop-grid [hidden], #shop-grid > a[hidden] { display:none; }
+#shop-grid img { object-fit:contain; background:#fffaf0; }
+#shop-grid .badge { position:static; display:none; }
+#shop-grid a:first-child { box-shadow:0 0 0 3px #ffda83; }
+#shop-filters button { padding:10px 16px; border-radius:30px; background:#e3f3fa; color:#17496b; font-weight:700; }
+#shop-filters button[aria-pressed=true] { background:#195e89; color:white; }
+#produkt { margin:auto; width:min(92vw,540px); max-height:90dvh; border-radius:26px; padding:28px; color:#234460; }
+#produkt::backdrop { background:#0e254bb0; }
+#produkt button { float:right; font-size:30px; width:44px; }
+#produkt img { max-height:32vh; margin:0 auto 20px; border-radius:14px; }
+#ueber-mich { background:#fff0f1; }
+#fragen { padding:78px max(6%,calc((100% - 820px)/2)); }
+#fragen details { margin-top:14px; padding:16px 22px; border-radius:18px; background:white; box-shadow:0 4px 18px #1939560c; }
+#fragen summary { cursor:pointer; font-weight:700; color:#17496b; }
+#fragen details[open] summary { margin-bottom:12px; }
+footer.bg-on-surface { background:radial-gradient(circle at 85% 20%,#304878,transparent 44%),#152e54; color:#dae8ff; }
+footer .lg\:w-1\/3::before { content:'✧　 ✦　 ⋆'; color:#ffda83; }
+@media(max-width:760px) {
+  #books-list article, #gratis:not(.hidden) { flex-direction:column; text-align:center; }
+  #books-list article { padding:0; }
+  #books-list article .flex { justify-content:center; }
+  #gratis img { width:145px; }
+}
