@@ -73,7 +73,7 @@ body .glass-nav { background: #ffffffed; }
 .controls .listen { background: #ffcd75; color: #573509; font-weight: 600; padding: 14px 24px; }
 .portrait { align-items: center; }
 .portrait img { max-width: 470px; margin: auto; }
-.quote { background: linear-gradient(90deg,#d0eef9,white); border-left: 4px solid #3ba8df; padding: 20px 24px; font-weight: 600; color: #1e2a35; }
+.quote { font-weight: 600; color: #1e2a35; }
 @media (min-width: 900px) {
   #youtube-grid { grid-template-columns: 1.15fr 1fr; gap: 36px; }
   #youtube-grid article { padding: 30px; }
